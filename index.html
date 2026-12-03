@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misbaha | A beautiful way to count tasbih</title>
+<meta name="description" content="Misbaha is a digital tasbih with realistic beads and a tassel that move with every tap, live prayer-time scenes, daily reminders, stats and streaks, and a counter on Apple Watch and Wear OS.">
+<link rel="canonical" href="https://misbaha.tappstudio.in/">
+<meta name="theme-color" content="#121213">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6757333557">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Misbaha">
+<meta property="og:title" content="Misbaha | A beautiful way to count tasbih">
+<meta property="og:description" content="Realistic beads that move with every tap, live prayer-time scenes, reminders, streaks and a counter on your wrist.">
+<meta property="og:url" content="https://misbaha.tappstudio.in/">
+<meta property="og:image" content="https://misbaha.tappstudio.in/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Misbaha | A beautiful way to count tasbih">
+<meta name="twitter:description" content="Realistic beads that move with every tap, live prayer-time scenes, reminders, streaks and a counter on your wrist.">
+<meta name="twitter:image" content="https://misbaha.tappstudio.in/assets/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@200;300&family=Red+Hat+Display:ital,wght@0,400;0,500;0,700;1,300;1,400&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="/assets/beads/pearl.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Misbaha Tasbih Counter",
+  "alternateName": "Misbaha Counter",
+  "url": "https://misbaha.tappstudio.in/",
+  "image": "https://misbaha.tappstudio.in/assets/icon-512.png",
+  "description": "A digital tasbih with realistic beads and a tassel that move with every tap, live prayer-time scenes, daily reminders for each tasbih, stats and streaks, and a counter on Apple Watch and Wear OS.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "iOS, iPadOS, watchOS, Android, Wear OS",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "downloadUrl": [
+    "https://apps.apple.com/app/id6757333557",
+    "https://play.google.com/store/apps/details?id=in.tappstudio.mytasbih"
+  ],
+  "publisher": {"@type": "Organization", "name": "tappStudio", "url": "https://tappstudio.in"}
+}
+</script>
+
+<style>
+:root{
+  --gold:#D4AF37; --soft-gold:#C9A44C; --pulse:#FFC857; --champagne:#EBD9A4; --ink:#F7F3EA;
+  --muted:#ADA79A; --bg:#121213; --bg2:#1C1C1E; --surface:#262628; --line:rgba(235,217,164,.13);
+  --aqeeq:#7C2C1B; --aqeeq-d:#320D07; --jade:#2F5B46; --jade-d:#10251A; --amber:#8A5A13; --amber-d:#3C2505;
+  --feroza:#1F5F67; --feroza-d:#0A272C; --oud:#5B4731; --oud-d:#231A11; --rose:#7A2B4F; --rose-d:#310F20;
+  --display:'Red Hat Display','Red Hat Text',-apple-system,sans-serif;
+  --sans:'Red Hat Text',-apple-system,'Helvetica Neue',sans-serif;
+  --count:'Inter',-apple-system,sans-serif; --arabic:'Amiri','Noto Naskh Arabic',serif;
+  --shadow:0 30px 60px -18px rgba(0,0,0,.65),0 10px 22px -10px rgba(0,0,0,.45);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+em{font-family:var(--display);font-style:italic;font-weight:300;color:var(--champagne)}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.015em;margin:0}
+h2{font-size:clamp(34px,5.4vw,58px);line-height:1.05}
+h2 em,h1 em{display:block}
+.lede{color:var(--muted);font-size:clamp(17px,1.6vw,19px);max-width:34em}
+section{position:relative}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(18,18,19,.72);-webkit-backdrop-filter:saturate(140%) blur(16px);backdrop-filter:saturate(140%) blur(16px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px var(--display)}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font:600 15px var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.btn-gold{background:linear-gradient(180deg,#E2C25A,var(--gold) 55%,#B8952A);color:#1A1405;box-shadow:0 8px 24px -8px rgba(212,175,55,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(212,175,55,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+@media (max-width:860px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,90px) 0 70px;background:radial-gradient(70% 70% at 78% 30%,rgba(212,175,55,.16),transparent 60%),radial-gradient(120% 90% at 50% 0%,#36363A 0%,#262628 38%,var(--bg) 85%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+.hero h1{font-size:clamp(44px,6.3vw,84px);line-height:.98;font-weight:500}
+.hero h1 em{margin-top:.06em}
+.hero .lede{margin:24px 0 32px}
+.badges{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.badges a{display:block;border-radius:12px;transition:transform .25s var(--ease),filter .25s}
+.badges a:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.badges img{height:52px;width:auto}
+.fine{margin-top:18px;color:var(--muted);font-size:14px;display:flex;gap:8px;align-items:center}
+.fine i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.15)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{text-align:center}.hero .lede{margin-inline:auto}.badges{justify-content:center}.fine{justify-content:center}}
+
+/* phone + live counter */
+.stage{display:grid;justify-items:center;gap:22px}
+.phone{position:relative;width:min(340px,82vw);aspect-ratio:9/19.5;border-radius:54px;padding:11px;background:linear-gradient(145deg,#4a4a4f,#1b1b1d 40%,#3a3a3e);box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.06) inset}
+.phone .screen{position:relative;height:100%;border-radius:44px;overflow:hidden;background:radial-gradient(90% 60% at 50% 42%,#2f2f33,#161617 70%);isolation:isolate}
+.phone .notch{position:absolute;top:12px;left:50%;translate:-50% 0;width:31%;height:26px;border-radius:20px;background:#000;z-index:5}
+.counter{position:absolute;inset:0;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.counter .top{position:absolute;top:56px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(247,243,234,.75);z-index:3}
+.counter .chip{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.ring{width:38px;height:38px}
+.ring circle{fill:none;stroke-width:3}
+.ring .bgc{stroke:rgba(255,255,255,.12)}
+.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .35s var(--ease)}
+.counter .dhikr{position:absolute;top:19%;left:0;right:0;text-align:center;font:400 30px/1.3 var(--arabic);color:var(--ink);z-index:3;direction:rtl}
+.counter .num{position:absolute;bottom:18%;left:0;right:0;text-align:center;font:200 clamp(64px,19vw,84px)/1 var(--count);letter-spacing:-.02em;z-index:3;font-variant-numeric:tabular-nums;transition:color .3s}
+.counter .of{position:absolute;bottom:13%;left:0;right:0;text-align:center;font-size:13px;color:rgba(247,243,234,.6);z-index:3}
+.counter .hint{position:absolute;bottom:5%;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(235,217,164,.7);z-index:3;animation:breathe 2.4s ease-in-out infinite}
+.counter.done .num{color:var(--gold)}
+.beads{position:absolute;left:0;right:0;top:46%;height:120px;z-index:2}
+.beads img{position:absolute;left:50%;top:0;width:15.5%;height:auto;aspect-ratio:1;will-change:transform;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.beads .string{position:absolute;inset:0;pointer-events:none}
+.tassel{position:absolute;left:50%;top:46%;width:40%;height:auto;translate:-50% -84%;z-index:1;transform-origin:50% 92%;transition:transform .5s var(--ease)}
+.counter.tap .tassel{animation:sway .6s var(--ease)}
+.ripple{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:1.5px solid rgba(235,217,164,.8);pointer-events:none;z-index:4;animation:ripple .9s var(--ease) forwards}
+@keyframes ripple{to{transform:scale(14);opacity:0}}
+@keyframes sway{30%{transform:rotate(-5deg)}65%{transform:rotate(3deg)}}
+@keyframes breathe{50%{opacity:.35}}
+.counter.glow::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 60%,rgba(212,175,55,.35),transparent 70%);animation:fade 1.4s ease forwards;z-index:1}
+@keyframes fade{to{opacity:0}}
+.swatches{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.swatches span{font-size:13px;color:var(--muted);margin-right:4px}
+.sw{width:42px;height:42px;padding:3px;border-radius:50%;border:1.5px solid transparent;background:rgba(255,255,255,.04);cursor:pointer;transition:transform .2s var(--ease),border-color .2s}
+.sw img{width:100%;height:100%}
+.sw:hover{transform:translateY(-2px)}
+.sw[aria-pressed="true"]{border-color:var(--gold)}
+@media (max-width:480px){.swatches{gap:6px}.swatches span{width:100%;text-align:center;margin:0}.sw{width:40px;height:40px}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;background:#151516}
+.marquee .track{display:flex;gap:44px;width:max-content;padding:18px 0;animation:marq 40s linear infinite;font:400 18px var(--display);color:var(--champagne);white-space:nowrap}
+.marquee .track span::after{content:"\2726";margin-left:44px;color:var(--gold);font-size:12px;vertical-align:middle}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* scenes */
+.scenes{padding:clamp(80px,10vw,130px) 0;background:linear-gradient(180deg,var(--bg),#18181a)}
+.scenes .grid{display:grid;grid-template-columns:1fr auto;gap:clamp(30px,6vw,90px);align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 14px}
+.chips button{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:10px 18px;cursor:pointer;font-size:15px;transition:all .25s var(--ease)}
+.chips button:hover{border-color:rgba(212,175,55,.5)}
+.chips button[aria-pressed="true"]{background:var(--gold);color:#1A1405;border-color:var(--gold);font-weight:600}
+.scene-note{color:var(--muted);font-size:14px;min-height:1.6em}
+.scene-phone .screen{background:#111}
+.scene-phone .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s ease;z-index:0}
+.scene-phone .counter .num,.scene-phone .counter .dhikr{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.band{margin-top:clamp(60px,8vw,100px);position:relative;border-radius:32px;overflow:hidden;aspect-ratio:21/9;box-shadow:var(--shadow);border:1px solid var(--line)}
+.band video,.band img{width:100%;height:100%;object-fit:cover}
+.band figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 32px 26px;background:linear-gradient(transparent,rgba(10,10,11,.72));font:400 clamp(17px,2vw,22px)/1.4 var(--display);color:#fff}
+@media (max-width:900px){.scenes .grid{grid-template-columns:1fr}.scenes .stage{order:2}.band{aspect-ratio:4/3}}
+
+/* bento */
+.features{padding:clamp(80px,10vw,130px) 0}
+.head{max-width:720px;margin-bottom:48px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{position:relative;overflow:hidden;border-radius:28px;padding:30px;min-height:300px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(160deg,var(--c1),var(--c2));isolation:isolate;transition:transform .4s var(--ease)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 20% 0%,rgba(255,255,255,.10),transparent 60%);z-index:-1}
+@media (hover:hover){.card:hover{transform:translateY(-4px)}}
+.card h3{font-size:clamp(24px,2.4vw,30px);line-height:1.12}
+.card p{color:rgba(247,243,234,.72);margin:10px 0 0;font-size:16px;max-width:28em}
+.card .shot{position:absolute;right:-4%;bottom:-16%;width:44%;aspect-ratio:660/1010;object-fit:cover;object-position:50% 100%;border-radius:22px;box-shadow:var(--shadow);transform:rotate(-4deg);transition:transform .5s var(--ease)}
+@media (hover:hover){.card:hover .shot{transform:rotate(-2deg) translateY(-10px)}}
+.c-aqeeq{--c1:var(--aqeeq);--c2:var(--aqeeq-d)}.c-jade{--c1:var(--jade);--c2:var(--jade-d)}.c-amber{--c1:var(--amber);--c2:var(--amber-d)}
+.c-feroza{--c1:var(--feroza);--c2:var(--feroza-d)}.c-oud{--c1:var(--oud);--c2:var(--oud-d)}.c-rose{--c1:var(--rose);--c2:var(--rose-d)}
+.span4{grid-column:span 4;min-height:440px}.span2{grid-column:span 2}.span3{grid-column:span 3}
+.span4 .text,.span3.tall .text{max-width:52%}
+.span3.tall{min-height:440px}
+.span3.tall .shot{width:44%;bottom:-14%}
+.targets{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.targets b{font:300 34px/1 var(--count);padding:16px 18px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);min-width:84px;text-align:center}
+.targets b small{display:block;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--champagne);margin-top:8px}
+.notif{margin-top:24px;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);font-size:14px;line-height:1.35}
+.notif img{width:38px;height:38px;border-radius:9px}
+.notif small{color:rgba(247,243,234,.6)}
+.tapviz{position:relative;height:120px;margin-top:22px}
+.tapviz i{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:1.5px solid var(--champagne);animation:ripple 2.4s var(--ease) infinite;opacity:.9}
+.tapviz i:nth-child(2){animation-delay:.8s}.tapviz i:nth-child(3){animation-delay:1.6s}
+.tapviz b{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--gold);box-shadow:0 0 20px var(--gold)}
+.streak{display:flex;gap:6px;margin-top:22px}
+.streak i{flex:1;height:44px;border-radius:10px;background:rgba(255,255,255,.1)}
+.streak i.on{background:linear-gradient(180deg,var(--pulse),var(--gold));box-shadow:0 6px 16px -6px rgba(212,175,55,.6)}
+@media (max-width:980px){.bento{grid-template-columns:repeat(2,1fr)}.span4,.span3,.span2{grid-column:span 2}.span2.half{grid-column:span 1}.span4 .text,.span3.tall .text{max-width:60%}}
+@media (max-width:600px){.span2.half{grid-column:span 2}.card .shot{position:relative;right:auto;bottom:auto;width:70%;margin:26px auto -34%;transform:none}.span4 .text,.span3.tall .text{max-width:none}.span4,.span3.tall{min-height:0}}
+
+/* watch */
+.watch{padding:clamp(80px,10vw,130px) 0;background:radial-gradient(60% 70% at 25% 50%,rgba(31,95,103,.35),transparent 70%),#141415;border-block:1px solid var(--line)}
+.watch .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.wrist{display:flex;gap:clamp(18px,3vw,36px);justify-content:center;align-items:center}
+.aw{position:relative;width:clamp(150px,19vw,210px);aspect-ratio:416/496;border-radius:30%/26%;padding:7%;background:linear-gradient(145deg,#5a5a60,#1d1d20 45%,#3d3d42);box-shadow:var(--shadow)}
+.aw img{width:100%;height:100%;object-fit:cover;border-radius:24%/20%}
+.aw::after{content:"";position:absolute;right:-4.5%;top:24%;width:5%;height:17%;border-radius:4px;background:linear-gradient(90deg,#3a3a3e,#7a7a80)}
+.wo{width:clamp(150px,18vw,200px);aspect-ratio:1;border-radius:50%;padding:7%;background:conic-gradient(from 30deg,#2a2a2d,#6b6b70,#2a2a2d,#55555a,#2a2a2d);box-shadow:var(--shadow);transform:translateY(30px)}
+.wo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;color:rgba(247,243,234,.85)}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 4px,rgba(212,175,55,.18) 5px)}
+@media (max-width:900px){.watch .grid{grid-template-columns:1fr}.wrist{order:-1}}
+
+/* gallery */
+.gallery{padding:clamp(80px,10vw,120px) 0 40px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100vw - 1180px)/2)) 30px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail button{flex:none;width:clamp(200px,22vw,250px);padding:0;border:0;background:none;cursor:zoom-in;scroll-snap-align:center;border-radius:22px;overflow:hidden;box-shadow:0 18px 36px -16px rgba(0,0,0,.7);transition:transform .35s var(--ease)}
+.rail button:hover{transform:translateY(-6px)}
+.rail img{width:100%;aspect-ratio:660/1434;object-fit:cover}
+.railnav{display:flex;gap:10px;justify-content:flex-end;margin-top:-10px}
+.railnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-size:18px}
+.railnav button:hover{border-color:var(--gold);color:var(--gold)}
+dialog.lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh}
+dialog.lb::backdrop{background:rgba(8,8,9,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog.lb img{max-height:88vh;width:auto;border-radius:24px}
+dialog.lb .x{position:fixed;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);cursor:pointer;font-size:20px}
+dialog.lb .pv,dialog.lb .nx{position:fixed;top:50%;translate:0 -50%;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);cursor:pointer;font-size:20px}
+dialog.lb .pv{left:18px}dialog.lb .nx{right:18px}
+
+/* prime */
+.prime{padding:clamp(80px,10vw,130px) 0}
+.prime-card{position:relative;border-radius:36px;padding:clamp(34px,5vw,64px);background:radial-gradient(80% 90% at 85% 10%,rgba(212,175,55,.22),transparent 60%),linear-gradient(160deg,#2A2A2D,#141415);border:1px solid rgba(212,175,55,.35);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,60px);align-items:center;overflow:hidden}
+.prime-card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(120deg,transparent 30%,rgba(235,217,164,.7),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;background-size:250% 100%;animation:sheen 6s linear infinite;pointer-events:none}
+@keyframes sheen{from{background-position:150% 0}to{background-position:-100% 0}}
+.unlocks{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.unlocks li{display:flex;gap:10px;align-items:center;font-size:16px}
+.unlocks li::before{content:"\2726";color:var(--gold);font-size:12px}
+.pill{display:inline-flex;gap:8px;align-items:center;margin-top:28px;padding:10px 16px;border-radius:999px;background:rgba(212,175,55,.12);color:var(--champagne);font-size:14px;border:1px solid rgba(212,175,55,.3)}
+.free{margin-top:18px;color:var(--muted);font-size:15px}
+.prime-card .shot{width:min(300px,100%);aspect-ratio:660/1010;object-fit:cover;object-position:50% 100%;margin-inline:auto;border-radius:28px;box-shadow:var(--shadow);transform:rotate(3deg)}
+@media (max-width:900px){.prime-card{grid-template-columns:1fr}.unlocks{grid-template-columns:1fr}}
+
+/* faq */
+.faq{padding:20px 0 clamp(80px,10vw,120px)}
+.faq .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,70px)}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:500 19px/1.35 var(--display)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font:300 26px/1 var(--count);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:12px 0 0}
+@media (max-width:900px){.faq .grid{grid-template-columns:1fr}}
+
+/* cta + footer */
+.cta{padding:0 0 clamp(80px,10vw,120px)}
+.cta .box{text-align:center;padding:clamp(50px,7vw,90px) 24px;border-radius:36px;background:radial-gradient(60% 80% at 50% 0%,rgba(212,175,55,.2),transparent 70%),linear-gradient(180deg,#232325,#151516);border:1px solid var(--line)}
+.cta img.icon{width:88px;height:88px;border-radius:22px;margin:0 auto 26px;box-shadow:0 18px 40px -12px rgba(212,175,55,.45)}
+.cta h2{margin-bottom:16px}
+.cta .lede{margin:0 auto 30px}
+.cta .badges{justify-content:center}
+footer{border-top:1px solid var(--line);padding:40px 0 50px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 30px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer a{text-decoration:none;color:var(--muted)}
+footer a:hover{color:var(--gold)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.webp" alt="" width="34" height="34">Misbaha</a>
+    <nav aria-label="Sections">
+      <a href="#scenes">Scenes</a><a href="#features">Features</a><a href="#watch">Watch</a><a href="#prime">Prime</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-gold" href="#get">Get the app</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Misbaha &middot; Digital tasbih</p>
+      <h1>A beautiful way <em>to count tasbih</em></h1>
+      <p class="lede">Realistic beads and a tassel that move with every tap, living skies from Fajr to Isha, and a gentle vibration so you can count without looking. On your phone and on your wrist.</p>
+      <div class="badges">
+        <a href="https://apps.apple.com/app/id6757333557" rel="noopener" aria-label="Download on the App Store"><img src="/assets/appstore.webp" alt="Download on the App Store" width="176" height="52"></a>
+        <a href="https://play.google.com/store/apps/details?id=in.tappstudio.mytasbih" rel="noopener" aria-label="Get it on Google Play"><img src="/assets/playstore.webp" alt="Get it on Google Play" width="176" height="52"></a>
+      </div>
+      <p class="fine"><i></i>Free to download. Prime is a one-time upgrade.</p>
+    </div>
+
+    <div class="stage">
+      <div class="phone" id="heroPhone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="counter" data-key="misbaha.demo" role="button" tabindex="0" aria-label="Tap to count">
+            <div class="top"><span class="chip">Subhanallah</span>
+              <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="bgc" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" transform="rotate(-90 20 20)"/></svg>
+            </div>
+            <div class="dhikr" lang="ar">سُبْحَانَ ٱللَّٰهِ</div>
+            <img class="tassel" src="/assets/beads/tassel-gold.webp" alt="" width="220" height="220">
+            <div class="beads"></div>
+            <div class="num" aria-live="polite">0</div>
+            <div class="of">of 33</div>
+            <div class="hint">Tap to count</div>
+          </div>
+        </div>
+      </div>
+      <div class="swatches" role="group" aria-label="Try a bead">
+        <span>Try a bead</span>
+        <button class="sw" data-bead="pearl" data-tassel="gold" aria-pressed="true" aria-label="Pearl"><img src="/assets/beads/pearl.webp" alt="" width="128" height="128"></button>
+        <button class="sw" data-bead="aqeeq" data-tassel="ivory" aria-pressed="false" aria-label="Aqeeq"><img src="/assets/beads/aqeeq.webp" alt="" width="128" height="128" loading="lazy"></button>
+        <button class="sw" data-bead="jade" data-tassel="green" aria-pressed="false" aria-label="Jade"><img src="/assets/beads/jade.webp" alt="" width="128" height="128" loading="lazy"></button>
+        <button class="sw" data-bead="feroza" data-tassel="teal" aria-pressed="false" aria-label="Feroza"><img src="/assets/beads/feroza.webp" alt="" width="128" height="128" loading="lazy"></button>
+        <button class="sw" data-bead="amber" data-tassel="brown" aria-pressed="false" aria-label="Amber"><img src="/assets/beads/amber.webp" alt="" width="128" height="128" loading="lazy"></button>
+        <button class="sw" data-bead="wood" data-tassel="brown" aria-pressed="false" aria-label="Wood"><img src="/assets/beads/wood.webp" alt="" width="128" height="128" loading="lazy"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Realistic beads</span><span>Live prayer-time scenes</span><span>Haptics on every tap</span><span>Daily reminders</span><span>Stats and streaks</span><span>Apple Watch</span><span>Wear OS</span><span>Light and dark</span>
+    <span>Realistic beads</span><span>Live prayer-time scenes</span><span>Haptics on every tap</span><span>Daily reminders</span><span>Stats and streaks</span><span>Apple Watch</span><span>Wear OS</span><span>Light and dark</span>
+  </div>
+</div>
+
+<section class="scenes" id="scenes">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <p class="eyebrow">Live scenes &middot; Fajr to Isha</p>
+        <h2>Count under <em>a living sky</em></h2>
+        <p class="lede" style="margin-top:22px">Five prayer-time scenes, from first light to the quiet of night. Pick one, or let Auto follow the day. Every tap sends a ripple across the sky.</p>
+        <div class="chips" role="group" aria-label="Scene">
+          <button data-scene="auto" aria-pressed="true">Auto</button>
+          <button data-scene="fajr" aria-pressed="false">Fajr</button>
+          <button data-scene="dhuhr" aria-pressed="false">Dhuhr</button>
+          <button data-scene="asr" aria-pressed="false">Asr</button>
+          <button data-scene="maghrib" aria-pressed="false">Maghrib</button>
+          <button data-scene="isha" aria-pressed="false">Isha</button>
+        </div>
+        <p class="scene-note" id="sceneNote"></p>
+      </div>
+      <div class="stage">
+        <div class="phone scene-phone">
+          <div class="screen">
+            <img class="bg" id="sceneA" src="/assets/scenes/maghrib.webp" alt="" width="600" height="1300" loading="lazy">
+            <img class="bg" id="sceneB" src="/assets/scenes/maghrib.webp" alt="" width="600" height="1300" loading="lazy" style="opacity:0">
+            <div class="notch"></div>
+            <div class="counter" data-key="misbaha.scene" data-target="100" role="button" tabindex="0" aria-label="Tap to count">
+              <div class="top"><span class="chip">Alhamdulillah</span>
+                <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="bgc" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" transform="rotate(-90 20 20)"/></svg>
+              </div>
+              <div class="dhikr" lang="ar">ٱلْحَمْدُ لِلَّٰهِ</div>
+              <div class="beads"></div>
+              <div class="num" aria-live="polite">0</div>
+              <div class="of">of 100</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="band rv">
+      <video id="heroVid" muted loop playsinline preload="none" poster="/assets/hero-poster.webp" aria-label="The live scenes moving from dawn to night">
+        <source src="/assets/hero.webm" type="video/webm">
+        <source src="/assets/hero.mp4" type="video/mp4">
+      </video>
+      <figcaption>The sky moves as your round goes on.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Made with care</p>
+      <h2>Everything a tasbih needs, <em>nothing it doesn't</em></h2>
+    </div>
+    <div class="bento">
+      <article class="card c-aqeeq span4 rv">
+        <div class="text">
+          <h3>Personalize <em>every detail</em></h3>
+          <p>Choose the bead, the tassel, the colour, the scene and the numerals: Arabic, Bengali or Gujarati. Try each one on your counter before you apply it.</p>
+        </div>
+        <img class="shot" src="/assets/shots/04-personalize.webp" alt="The customize sheet with bead and tassel choices" width="660" height="1434" loading="lazy">
+      </article>
+      <article class="card c-feroza span2 rv">
+        <h3>Feel every <em>tap</em></h3>
+        <p>Soft ripples and a gentle vibration on each count, so your eyes can stay closed.</p>
+        <div class="tapviz" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+      </article>
+      <article class="card c-amber span2 half rv">
+        <h3>Set your <em>targets</em></h3>
+        <p>Rounds of 33, 100 or 1000, or any number you like.</p>
+        <div class="targets" aria-hidden="true"><b>33<small>Round</small></b><b>100<small>Round</small></b></div>
+      </article>
+      <article class="card c-oud span2 half rv">
+        <h3>A daily <em>streak</em></h3>
+        <p>Your streak sits right on the counter, a small nudge to keep going.</p>
+        <div class="streak" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      </article>
+      <article class="card c-rose span2 rv">
+        <h3>A reminder for <em>every tasbih</em></h3>
+        <p>Set a daily time for each one, on your device.</p>
+        <div class="notif" aria-hidden="true"><img src="/assets/icon-192.webp" alt="" width="38" height="38" loading="lazy"><div><b>Misbaha</b> <small>now</small><br>Time for your morning tasbih</div></div>
+      </article>
+      <article class="card c-jade span3 tall rv">
+        <div class="text">
+          <h3>Know your <em>tasbih rhythm</em></h3>
+          <p>Totals, weekly trends and your busiest hour, all on one page. Share your stats as a picture.</p>
+        </div>
+        <img class="shot" src="/assets/shots/05-stats.webp" alt="The stats page with weekly trends" width="660" height="1434" loading="lazy">
+      </article>
+      <article class="card c-oud span3 tall rv" style="--c1:#3A3A3E;--c2:#151516">
+        <div class="text">
+          <h3>Your tasbihs, <em>all in one place</em></h3>
+          <p>Save the dhikr you return to, with history for every session. Count without an account, and sign in with Apple or Google to sync.</p>
+        </div>
+        <img class="shot" src="/assets/shots/07-collection.webp" alt="A collection of saved tasbihs" width="660" height="1434" loading="lazy">
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="watch" id="watch">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <p class="eyebrow">Apple Watch &middot; Wear OS</p>
+        <h2>Count from <em>your wrist</em></h2>
+        <ul class="ticks">
+          <li>Leave your phone in your pocket and count with a tap on the watch.</li>
+          <li>Keeps counting when your phone is out of range, and catches up when it's back.</li>
+          <li>Finished rounds land in your history, and a complication shows today's rounds.</li>
+          <li>No separate sign-in on the watch.</li>
+        </ul>
+      </div>
+      <div class="wrist rv">
+        <div class="aw"><img src="/assets/watch/apple-02-counter.webp" alt="The counter on Apple Watch" width="416" height="496" loading="lazy"></div>
+        <div class="wo"><img src="/assets/watch/wear-02-counter.webp" alt="The counter on a Wear OS watch" width="454" height="454" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" aria-label="Screenshots">
+  <div class="wrap head rv" style="margin-bottom:24px">
+    <p class="eyebrow">A closer look</p>
+    <h2>Every screen, <em>up close</em></h2>
+  </div>
+  <div class="rail" id="rail">
+    <button data-i="0"><img src="/assets/shots/01-hero.webp" alt="A beautiful way to count tasbih" width="660" height="1434" loading="lazy"></button>
+    <button data-i="1"><img src="/assets/shots/02-scenes.webp" alt="Count under a living sky" width="660" height="1434" loading="lazy"></button>
+    <button data-i="2"><img src="/assets/shots/03-ripple.webp" alt="Feel every tap ripple" width="660" height="1434" loading="lazy"></button>
+    <button data-i="3"><img src="/assets/shots/04-personalize.webp" alt="Personalize every detail" width="660" height="1434" loading="lazy"></button>
+    <button data-i="4"><img src="/assets/shots/05-stats.webp" alt="Know your tasbih rhythm" width="660" height="1434" loading="lazy"></button>
+    <button data-i="5"><img src="/assets/shots/06-targets.webp" alt="Set your tasbih targets" width="660" height="1434" loading="lazy"></button>
+    <button data-i="6"><img src="/assets/shots/07-collection.webp" alt="Your tasbihs, all in one place" width="660" height="1434" loading="lazy"></button>
+    <button data-i="7"><img src="/assets/shots/08-prime.webp" alt="Premium styles, yours forever" width="660" height="1434" loading="lazy"></button>
+    <button data-i="8"><img src="/assets/shots/09-reminder.webp" alt="A reminder for every tasbih" width="660" height="1434" loading="lazy"></button>
+    <button data-i="9"><img src="/assets/shots/10-watch.webp" alt="Count from your wrist" width="660" height="1434" loading="lazy"></button>
+  </div>
+  <div class="wrap railnav">
+    <button type="button" data-dir="-1" aria-label="Previous screenshots">&larr;</button>
+    <button type="button" data-dir="1" aria-label="Next screenshots">&rarr;</button>
+  </div>
+  <dialog class="lb" id="lb" aria-label="Screenshot">
+    <img id="lbImg" src="" alt="">
+    <button class="x" type="button" aria-label="Close">&times;</button>
+    <button class="pv" type="button" aria-label="Previous">&larr;</button>
+    <button class="nx" type="button" aria-label="Next">&rarr;</button>
+  </dialog>
+</section>
+
+<section class="prime" id="prime">
+  <div class="wrap">
+    <div class="prime-card rv">
+      <div>
+        <p class="eyebrow">Misbaha Prime &middot; One-time upgrade</p>
+        <h2>Premium styles, <em>yours forever</em></h2>
+        <ul class="unlocks">
+          <li>Every bead material</li>
+          <li>Every tassel design</li>
+          <li>Elegant tasbih themes</li>
+          <li>All live prayer-time scenes</li>
+          <li>Arabic, Bengali and Gujarati numerals</li>
+          <li>Unlimited saved tasbihs</li>
+        </ul>
+        <span class="pill">One payment. No subscription.</span>
+        <p class="free">Counting, targets, reminders, stats, streaks and the watch apps are free for everyone.</p>
+      </div>
+      <img class="shot" src="/assets/shots/08-prime.webp" alt="The Misbaha Prime screen" width="660" height="1434" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap grid">
+    <div class="rv">
+      <p class="eyebrow">Questions</p>
+      <h2>Good to <em>know</em></h2>
+    </div>
+    <div class="rv">
+      <details><summary>Do I need an account?</summary><p>No. You can count, save tasbihs and set reminders without signing in. Sign in with Apple or Google only if you want your tasbihs backed up and synced to your other devices.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes. Counting works anywhere, and your Apple Watch keeps counting when your phone is out of range, then syncs when they meet again.</p></details>
+      <details><summary>Which devices does it run on?</summary><p>iPhone, iPad and Apple Watch, plus Android phones and Wear OS watches.</p></details>
+      <details><summary>Is Prime a subscription?</summary><p>No. Misbaha Prime is a single purchase that stays yours. On a new phone, open the Prime screen and tap Restore Purchases with the same Apple ID or Google account.</p></details>
+      <details><summary>How do I delete my data?</summary><p>Go to Settings, then Delete Account, in the app. You can also write to <a href="mailto:tappstudio.in@gmail.com">tappstudio.in@gmail.com</a>. See <a href="/support/">Support</a> and the <a href="/privacy-policy/">Privacy Policy</a> for details.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="get">
+  <div class="wrap">
+    <div class="box rv">
+      <img class="icon" src="/assets/icon-192.webp" alt="" width="88" height="88" loading="lazy">
+      <h2>Begin your <em>next round</em></h2>
+      <p class="lede">Free on iPhone, iPad, Apple Watch, Android and Wear OS.</p>
+      <div class="badges">
+        <a href="https://apps.apple.com/app/id6757333557" rel="noopener"><img src="/assets/appstore.webp" alt="Download on the App Store" width="176" height="52" loading="lazy"></a>
+        <a href="https://play.google.com/store/apps/details?id=in.tappstudio.mytasbih" rel="noopener"><img src="/assets/playstore.webp" alt="Get it on Google Play" width="176" height="52" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 <a href="https://tappstudio.in">tappStudio</a> &middot; Misbaha Tasbih Counter</span>
+    <nav aria-label="Legal">
+      <a href="/privacy-policy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
+      <a href="/support/#deleting-your-data">Delete my data</a>
+      <a href="mailto:tappstudio.in@gmail.com">tappstudio.in@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Nav border on scroll
+  const nav = document.querySelector('.nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), {passive: true});
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Live counter: beads slide one place per tap along an arc
+  const counters = [];
+  function makeCounter(el) {
+    const key = el.dataset.key;
+    const target = +(el.dataset.target || 33);
+    const track = el.querySelector('.beads');
+    const num = el.querySelector('.num');
+    const fg = el.querySelector('.ring .fg');
+    const C = 2 * Math.PI * 16;
+    fg.style.strokeDasharray = C;
+    const N = 9, beads = [];
+    let src = '/assets/beads/pearl.webp';
+    for (let i = 0; i < N; i++) {
+      const b = document.createElement('img');
+      b.alt = ''; b.src = src; b.width = 128; b.height = 128; b.decoding = 'async';
+      track.appendChild(b); beads.push(b);
+    }
+    let count = +(localStorage.getItem(key) || 0) % target;
+    let offset = 0, anim = null;
+    function layout() {
+      const w = track.clientWidth, bw = w * 0.155, gap = bw * 0.98;
+      beads.forEach((b, i) => {
+        const x = (i - (N - 1) / 2 - offset) * gap;
+        const t = x / (w * 0.62);
+        const y = 58 * t * t;                       // gentle arc, highest in the middle
+        const rot = t * 10;
+        b.style.transform = `translate(${x - bw / 2}px, ${y}px) rotate(${rot}deg)`;
+      });
+    }
+    function show() {
+      num.textContent = count;
+      fg.style.strokeDashoffset = C * (1 - count / target);
+    }
+    function tap(e) {
+      count++;
+      if (navigator.vibrate) navigator.vibrate(count === target ? [30, 60, 30] : 12);
+      // ripple
+      const r = el.getBoundingClientRect();
+      const rp = document.createElement('span');
+      rp.className = 'ripple';
+      const px = e && e.clientX ? e.clientX - r.left : r.width / 2;
+      const py = e && e.clientY ? e.clientY - r.top : r.height * 0.55;
+      rp.style.left = px + 'px'; rp.style.top = py + 'px';
+      el.appendChild(rp); setTimeout(() => rp.remove(), 900);
+      el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap');
+      if (count >= target) {
+        num.textContent = target; fg.style.strokeDashoffset = 0;
+        el.classList.add('done', 'glow');
+        setTimeout(() => { el.classList.remove('done', 'glow'); count = 0; show(); localStorage.setItem(key, 0); }, 1400);
+      } else { show(); localStorage.setItem(key, count); }
+      const hint = el.querySelector('.hint'); if (hint) hint.remove();
+      // slide
+      if (reduce) return;
+      cancelAnimationFrame(anim);
+      const t0 = performance.now(), dur = 260;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        offset = 1 - Math.pow(1 - p, 3);
+        layout();
+        if (p < 1) anim = requestAnimationFrame(step); else { offset = 0; layout(); }
+      };
+      anim = requestAnimationFrame(step);
+    }
+    el.addEventListener('pointerdown', e => { if (e.button === 0) tap(e); });
+    el.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tap(); } });
+    new ResizeObserver(layout).observe(track);
+    layout(); show();
+    return { setBead(s) { beads.forEach(b => b.src = s); } };
+  }
+  document.querySelectorAll('.counter').forEach(el => counters.push(makeCounter(el)));
+
+  // Bead swatches (hero)
+  const tassel = document.querySelector('#heroPhone .tassel');
+  document.querySelectorAll('.sw').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    counters[0].setBead(`/assets/beads/${btn.dataset.bead}.webp`);
+    tassel.src = `/assets/beads/tassel-${btn.dataset.tassel}.webp`;
+  }));
+
+  // Scenes
+  const A = document.getElementById('sceneA'), B = document.getElementById('sceneB');
+  const note = document.getElementById('sceneNote');
+  const names = {fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha'};
+  let front = A;
+  function autoScene() {
+    const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+    return h >= 4.5 && h < 8 ? 'fajr' : h >= 8 && h < 15 ? 'dhuhr' : h >= 15 && h < 17.5 ? 'asr' : h >= 17.5 && h < 19.5 ? 'maghrib' : 'isha';
+  }
+  function setScene(pick) {
+    const s = pick === 'auto' ? autoScene() : pick;
+    const back = front === A ? B : A;
+    back.src = `/assets/scenes/${s}.webp`;
+    const swap = () => { back.style.opacity = 1; front.style.opacity = 0; front = back; };
+    back.complete ? swap() : back.addEventListener('load', swap, {once: true});
+    note.textContent = pick === 'auto' ? `Auto is showing ${names[s]} for your local time.` : '';
+    document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.scene === pick));
+  }
+  document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => setScene(b.dataset.scene)));
+  A.src = `/assets/scenes/${autoScene()}.webp`; setScene('auto');
+
+  // Video plays only while on screen
+  const vid = document.getElementById('heroVid');
+  if (!reduce) new IntersectionObserver(([e]) => { if (e.isIntersecting) { vid.preload = 'auto'; vid.play().catch(() => {}); } else vid.pause(); }, {threshold: .25}).observe(vid);
+
+  // Gallery rail + lightbox
+  const rail = document.getElementById('rail');
+  document.querySelectorAll('.railnav button').forEach(b => b.addEventListener('click', () => rail.scrollBy({left: +b.dataset.dir * rail.clientWidth * 0.7, behavior: reduce ? 'auto' : 'smooth'})));
+  const shots = [...rail.querySelectorAll('img')];
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+  let at = 0;
+  const open = i => { at = (i + shots.length) % shots.length; lbImg.src = shots[at].src; lbImg.alt = shots[at].alt; if (!lb.open) lb.showModal(); };
+  rail.querySelectorAll('button').forEach(b => b.addEventListener('click', () => open(+b.dataset.i)));
+  lb.querySelector('.x').addEventListener('click', () => lb.close());
+  lb.querySelector('.pv').addEventListener('click', () => open(at - 1));
+  lb.querySelector('.nx').addEventListener('click', () => open(at + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') open(at - 1); if (e.key === 'ArrowRight') open(at + 1); });
+})();
+</script>
+</body>
+</html>

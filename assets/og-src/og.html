@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,500;1,300&family=Red+Hat+Text:wght@600&display=swap">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:radial-gradient(60% 80% at 78% 40%,rgba(212,175,55,.2),transparent 60%),radial-gradient(120% 100% at 30% 0%,#36363A,#262628 40%,#121213 90%);color:#F7F3EA;font-family:'Red Hat Display',sans-serif;position:relative}
+.t{position:absolute;left:80px;top:150px}
+.e{font:600 18px 'Red Hat Text',sans-serif;letter-spacing:.24em;color:#D4AF37;text-transform:uppercase;margin-bottom:26px;display:flex;align-items:center;gap:16px}
+.e img{width:56px;height:56px;border-radius:14px}
+h1{font-weight:500;font-size:84px;line-height:1;margin:0;letter-spacing:-.015em}
+h1 em{display:block;font-style:italic;font-weight:300;color:#EBD9A4}
+.beads{position:absolute;right:-130px;top:300px;width:620px;height:200px}
+.beads img{position:absolute;width:96px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.tassel{position:absolute;right:115px;top:150px;width:150px}
+</style></head><body>
+<div class="t"><div class="e"><img src="../icon-192.webp">Misbaha</div><h1>A beautiful way<em>to count tasbih</em></h1></div>
+<img class="tassel" src="../beads/tassel-gold.webp">
+<div class="beads" id="b"></div>
+<script>
+const b=document.getElementById('b');
+for(let i=0;i<7;i++){const x=i*92,t=(x-276)/330,im=new Image();im.src='../beads/pearl.webp';im.style.left=x+'px';im.style.top=(40*t*t)+'px';b.appendChild(im)}
+</script>
+</body></html>
