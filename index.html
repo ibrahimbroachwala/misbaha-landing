@@ -158,7 +158,11 @@ section{position:relative}
 .scene-note{color:var(--muted);font-size:14px;min-height:1.6em}
 .scene-phone .screen{background:#111}
 .scene-phone .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s ease;z-index:0}
-.scene-phone .counter .num,.scene-phone .counter .dhikr{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.scene-phone .counter .num,.scene-phone .counter .dhikr{text-shadow:0 2px 18px rgba(0,0,0,.35);transition:color .9s ease,text-shadow .9s ease}
+.scene-phone[data-light] .counter .dhikr,.scene-phone[data-light] .counter .num{color:#1C1C1E;text-shadow:0 1px 12px rgba(255,255,255,.35)}
+.scene-phone[data-light] .counter .of{color:rgba(28,28,30,.7)}
+.scene-phone[data-light] .counter .chip{color:#1C1C1E;background:rgba(255,255,255,.45);border-color:rgba(28,28,30,.12)}
+.scene-phone[data-light] .ring .bgc{stroke:rgba(28,28,30,.15)}
 .band{margin-top:clamp(60px,8vw,100px);position:relative;border-radius:32px;overflow:hidden;aspect-ratio:21/9;box-shadow:var(--shadow);border:1px solid var(--line)}
 .band video,.band img{width:100%;height:100%;object-fit:cover}
 .band figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 32px 26px;background:linear-gradient(transparent,rgba(10,10,11,.72));font:400 clamp(17px,2vw,22px)/1.4 var(--display);color:#fff}
@@ -200,12 +204,22 @@ section{position:relative}
 /* watch */
 .watch{padding:clamp(80px,10vw,130px) 0;background:radial-gradient(60% 70% at 25% 50%,rgba(31,95,103,.35),transparent 70%),#141415;border-block:1px solid var(--line)}
 .watch .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
-.wrist{display:flex;gap:clamp(18px,3vw,36px);justify-content:center;align-items:center}
-.aw{position:relative;width:clamp(150px,19vw,210px);aspect-ratio:416/496;border-radius:30%/26%;padding:7%;background:linear-gradient(145deg,#5a5a60,#1d1d20 45%,#3d3d42);box-shadow:var(--shadow)}
-.aw img{width:100%;height:100%;object-fit:cover;border-radius:24%/20%}
-.aw::after{content:"";position:absolute;right:-4.5%;top:24%;width:5%;height:17%;border-radius:4px;background:linear-gradient(90deg,#3a3a3e,#7a7a80)}
-.wo{width:clamp(150px,18vw,200px);aspect-ratio:1;border-radius:50%;padding:7%;background:conic-gradient(from 30deg,#2a2a2d,#6b6b70,#2a2a2d,#55555a,#2a2a2d);box-shadow:var(--shadow);transform:translateY(30px)}
-.wo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.wrist{--k:1.35;display:flex;gap:clamp(20px,4vw,48px);justify-content:center;align-items:center}
+.wt{margin:0;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.wt figcaption{margin-top:18px;text-align:center;font-size:14px;color:var(--muted)}
+.wt figcaption b{display:block;font:700 17px var(--display);color:var(--ink)}
+.wt .strap{width:calc(var(--k)*74px);height:calc(var(--k)*46px);background:linear-gradient(#1b1b1c,#0d0d0e);border:1px solid rgba(235,217,164,.13)}
+.wt .strap.t{border-radius:calc(var(--k)*14px) calc(var(--k)*14px) 0 0;border-bottom:0}
+.wt .strap.b{border-radius:0 0 calc(var(--k)*14px) calc(var(--k)*14px);border-top:0}
+.wt .case{position:relative;padding:calc(var(--k)*9px);background:linear-gradient(145deg,#3a3a3c,#121213);border:1.5px solid rgba(212,175,55,.45);box-shadow:0 0 34px rgba(212,175,55,.14)}
+.wt .case.sq{border-radius:calc(var(--k)*44px)}
+.wt .case.rd{border-radius:50%}
+.wt .crown{position:absolute;right:calc(var(--k)*-6px);top:calc(var(--k)*56px);width:calc(var(--k)*6px);height:calc(var(--k)*26px);border-radius:0 4px 4px 0;background:#2a2a2c;border:1px solid rgba(235,217,164,.13);border-left:0}
+.wt .scr{display:block;overflow:hidden;background:#000;object-fit:cover}
+.wt .sq .scr{width:calc(var(--k)*140px);height:calc(var(--k)*178px);border-radius:calc(var(--k)*34px)}
+.wt .rd .scr{width:calc(var(--k)*168px);height:calc(var(--k)*168px);border-radius:50%}
+@media (max-width:1100px){.wrist{--k:1.1}}
+@media (max-width:480px){.wrist{--k:.82;gap:16px}}
 .ticks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
 .ticks li{display:flex;gap:12px;align-items:flex-start;color:rgba(247,243,234,.85)}
 .ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 4px,rgba(212,175,55,.18) 5px)}
@@ -452,8 +466,8 @@ footer a:hover{color:var(--gold)}
         </ul>
       </div>
       <div class="wrist rv">
-        <div class="aw"><img src="/assets/watch/apple-02-counter.webp" alt="The counter on Apple Watch" width="416" height="496" loading="lazy"></div>
-        <div class="wo"><img src="/assets/watch/wear-02-counter.webp" alt="The counter on a Wear OS watch" width="454" height="454" loading="lazy"></div>
+        <figure class="wt"><div class="strap t"></div><div class="case sq"><img class="scr" src="/assets/watch/apple-02-counter.webp" alt="The counter on Apple Watch" width="416" height="496" loading="lazy"><div class="crown"></div></div><div class="strap b"></div><figcaption><b>Apple Watch</b>watchOS</figcaption></figure>
+        <figure class="wt"><div class="strap t"></div><div class="case rd"><img class="scr" src="/assets/watch/wear-02-counter.webp" alt="The counter on a Wear OS watch" width="454" height="454" loading="lazy"><div class="crown"></div></div><div class="strap b"></div><figcaption><b>Wear OS</b>Android watches</figcaption></figure>
       </div>
     </div>
   </div>
@@ -660,6 +674,7 @@ footer a:hover{color:var(--gold)}
     back.src = `/assets/scenes/${s}.webp`;
     const swap = () => { back.style.opacity = 1; front.style.opacity = 0; front = back; };
     back.complete ? swap() : back.addEventListener('load', swap, {once: true});
+    document.querySelector('.scene-phone').toggleAttribute('data-light', ['fajr', 'dhuhr', 'asr'].includes(s));
     note.textContent = pick === 'auto' ? `Auto is showing ${names[s]} for your local time.` : '';
     document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.scene === pick));
   }
